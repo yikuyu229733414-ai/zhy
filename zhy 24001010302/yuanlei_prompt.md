@@ -90,3 +90,6 @@ API Key：sk-zfmutpyevsutuhotpplhgoyabvugkosfwbflauklbhyvglnx
 完成-个基于supabase的ai聊天功能，llm api调用写在edge function里，我的api-key是:******（对话中已脱敏，实际复用 backend/.env 保存的 LLM_API_KEY）。
 curl 示例：POST https://api.siliconflow.cn/v1/chat/completions，model=deepseek-ai/DeepSeek-V4-Flash，
 system=你是一个有用的助手，user=你好，请介绍一下你自己
+
+## 2026-11-26 14:50:15 | 模型：Xiaomi MiMo-V2.6-Pro
+重新规划一个项目首页，用来展示静态的html，如果该系统使用了后台接口，则不出现在该首页上，会给它创建个介绍的html页面，其中包括该页面的截图和说明，形式美观

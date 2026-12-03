@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 首页</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 17:57:20  模型：MiMo-V2.6-Pro  功能：首页（一级页面）—— 登录态顶栏 + 轮播图（箭头/渐隐）+ 话题筛选问题流（加载更多）+ 热门话题/热榜侧栏 + 入场动效，数据来自 MySQL 接口 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+    <link rel="stylesheet" href="./css/zhy_index.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a class="zhy_on" href="./index.html">首页</a>
+                <a href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_search">
+                <input id="zhy_searchInput" type="text" placeholder="搜索你感兴趣的问题">
+                <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn" title="搜索"></span>
+            </div>
+            <div class="zhy_topbar-actions">
+                <button class="zhy_btn" onclick="location.href='./ask.html'">
+                    <span class="zhy_icon zhy_icon-edit"></span>提问
+                </button>
+                <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_index.js 渲染） -->
+                <div class="zhy_user-area" id="zhy_userArea">
+                    <a class="zhy_user-login" href="./login.html">登录</a>
+                    <a class="zhy_btn zhy_btn-ghost zhy_user-reg" href="./register.html">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 轮播图 -->
+    <section class="zhy_banner-wrap">
+        <div class="zhy_banner" id="zhy_banner">
+            <a class="zhy_banner-slide zhy_on" href="./list.html">
+                <img src="./images/banner_tech.jpg" alt="科技">
+                <div class="zhy_banner-cap"><span class="zhy_banner-tag">前沿科技</span>大模型时代，技术如何改变生活</div>
+            </a>
+            <a class="zhy_banner-slide" href="./list.html">
+                <img src="./images/banner_life.jpg" alt="生活">
+                <div class="zhy_banner-cap"><span class="zhy_banner-tag">生活方式</span>发现美好，记录每一个灵感瞬间</div>
+            </a>
+            <a class="zhy_banner-slide" href="./list.html">
+                <img src="./images/banner_work.jpg" alt="职场">
+                <div class="zhy_banner-cap"><span class="zhy_banner-tag">职场成长</span>过来人的经验，让你少走弯路</div>
+            </a>
+            <button class="zhy_banner-arrow zhy_banner-prev" id="zhy_bannerPrev" title="上一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
+            <button class="zhy_banner-arrow zhy_banner-next" id="zhy_bannerNext" title="下一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
+            <div class="zhy_banner-dots" id="zhy_bannerDots"></div>
+        </div>
+    </section>
+
+    <!-- 主体 -->
+    <main class="zhy_container">
+        <div class="zhy_layout">
+            <!-- 左：话题筛选 + 问题流 -->
+            <section>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd">
+                        <span class="zhy_icon zhy_icon-fire"></span>推荐问题
+                        <div class="zhy_feed-tabs" id="zhy_feedTabs">
+                            <button class="zhy_feed-tab zhy_on" data-topic="">全部</button>
+                        </div>
+                    </div>
+                    <div id="zhy_qList"><div class="zhy_loading">加载中……</div></div>
+                    <div class="zhy_feed-foot">
+                        <button class="zhy_btn zhy_btn-ghost zhy_loadmore" id="zhy_loadMore" style="display:none">加载更多</button>
+                        <div class="zhy_feed-end" id="zhy_feedEnd" style="display:none">— 已经到底啦 —</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右：侧栏 -->
+            <aside>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-bd zhy_ask-cta">
+                        <div class="zhy_ask-cta-title"><span class="zhy_icon zhy_icon-edit"></span>有新的问题？</div>
+                        <p class="zhy_ask-cta-sub">提出问题，邀请知友一起讨论</p>
+                        <a class="zhy_btn" href="./ask.html">去提问</a>
+                    </div>
+                </div>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>热门话题</div>
+                    <div class="zhy_card-bd">
+                        <div class="zhy_topic-grid" id="zhy_topicGrid"></div>
+                    </div>
+                </div>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-fire"></span>热榜</div>
+                    <div class="zhy_card-bd" id="zhy_hotList"></div>
+                </div>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-bd zhy_about-box">
+                        <p class="zhy_about-title">知乎网站模仿</p>
+                        <p>张浩扬 · 24001010302</p>
+                        <p>高级网页设计I · 期末大作业</p>
+                        <p class="zhy_about-stack">原生 HTML/CSS/JS + Node/Express + MySQL</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 回到顶部 -->
+    <div class="zhy_backtop" id="zhy_backtop" title="回到顶部"><span class="zhy_icon zhy_icon-arrow-up"></span></div>
+
+    <footer class="zhy_footer">© 2026 知乎网站模仿 · 张浩扬 · 高级网页设计I 期末大作业 · 原生 HTML/CSS/JS + Node/Express + MySQL</footer>
+
+    <script src="./js/zhy_index.js"></script>
+</body>
+</html>

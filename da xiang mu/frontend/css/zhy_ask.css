@@ -1,0 +1,14 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 16:47:57  模型：MiMo-V2.6-Pro  功能：提问页样式（表单卡片/字数统计/提问建议） */
+.zhy_ask-card .zhy_card-bd { padding: 24px; }
+.zhy_must { color: #e03131; }
+.zhy_char-count {
+    text-align: right; color: var(--zhy-muted); font-size: 12px; margin-top: 4px;
+}
+.zhy_ask-tips li {
+    position: relative; padding: 6px 0 6px 18px; color: var(--zhy-muted); font-size: 13px; line-height: 1.7;
+}
+.zhy_ask-tips li::before {
+    content: ""; position: absolute; left: 2px; top: 14px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--zhy-blue);
+}
+select.zhy_input { cursor: pointer; background: #fff; }

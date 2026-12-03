@@ -1,0 +1,36 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 16:33:57  模型：MiMo-V2.6-Pro  功能：搜索结果页样式（搜索横幅/结果高亮/搜索历史） */
+.zhy_search-hero {
+    background: linear-gradient(135deg, var(--zhy-blue), var(--zhy-blue-dark));
+    border-radius: var(--zhy-radius); padding: 28px 32px; margin-bottom: 20px;
+    color: #fff;
+}
+.zhy_search-hero h2 { font-size: 20px; margin-bottom: 14px; font-weight: 600; }
+.zhy_searchbar-big {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border-radius: 8px; padding: 6px 6px 6px 14px; max-width: 640px;
+}
+.zhy_searchbar-big .zhy_icon { color: var(--zhy-muted); font-size: 18px; }
+.zhy_searchbar-big input {
+    flex: 1; border: none; outline: none; font-size: 15px; height: 36px; color: var(--zhy-text);
+}
+
+/* 结果统计 */
+.zhy_result-count {
+    padding: 12px 18px; color: var(--zhy-muted); font-size: 13px;
+    border-bottom: 1px solid var(--zhy-border);
+}
+.zhy_result-count b { color: var(--zhy-blue); }
+
+/* 关键词高亮 */
+em.zhy_hl {
+    font-style: normal; background: #fff3c4; color: #d97706;
+    padding: 0 2px; border-radius: 3px;
+}
+
+/* 搜索历史 */
+.zhy_history-clear {
+    margin-left: auto; border: none; background: transparent;
+    color: var(--zhy-muted); font-size: 12px; cursor: pointer;
+}
+.zhy_history-clear:hover { color: var(--zhy-blue); }
+.zhy_history-empty { color: var(--zhy-muted); font-size: 12px; }

@@ -1,0 +1,17 @@
+{
+  "name": "zhy-zhihu-backend",
+  "version": "1.0.0",
+  "description": "知乎网站模仿（高级网页设计I 期末大作业）后端：Node/Express + 本地 MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "张浩扬",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

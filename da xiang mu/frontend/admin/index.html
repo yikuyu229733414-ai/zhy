@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 后台仪表盘</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 17:36:00  重做时间：2026-12-03 18:15:00  模型：MiMo-V2.6-Pro  功能：admin 仪表盘 —— 统计卡片（数字滚动/悬浮动效）+ canvas 话题分布柱状图动画 + 最近提问（表格行入场） -->
+    <link rel="stylesheet" href="../fonts/iconfont.css">
+    <link rel="stylesheet" href="../css/zhy_admin.css">
+</head>
+<body>
+    <div class="zhy_admin-wrap">
+        <!-- 侧栏 -->
+        <aside class="zhy_admin-side">
+            <div class="zhy_admin-logo"><span class="zhy_icon zhy_icon-settings"></span>知乎模仿后台</div>
+            <nav class="zhy_admin-nav">
+                <a href="./index.html" class="zhy_on"><span class="zhy_icon zhy_icon-home"></span>仪表盘</a>
+                <a href="./users.html"><span class="zhy_icon zhy_icon-user"></span>用户管理</a>
+                <a href="./questions.html"><span class="zhy_icon zhy_icon-edit"></span>问题管理</a>
+                <a href="./answers.html"><span class="zhy_icon zhy_icon-comment"></span>回答管理</a>
+                <a href="../index.html"><span class="zhy_icon zhy_icon-book"></span>返回前台</a>
+            </nav>
+            <div class="zhy_admin-side-foot">© 2026 知乎模仿 · 高级网页设计I</div>
+        </aside>
+
+        <!-- 主区域 -->
+        <div class="zhy_admin-main">
+            <header class="zhy_admin-top">
+                <div class="zhy_admin-title">仪表盘</div>
+                <div class="zhy_admin-top-right">
+                    <div class="zhy_admin-user">
+                        <img id="zhy_adminAvatar" src="../images/avatar_01.jpg" alt="头像">
+                        <b id="zhy_adminName">管理员</b>
+                    </div>
+                    <button class="zhy_btn zhy_btn-ghost zhy_btn-sm" id="zhy_adminLogoutBtn"><span class="zhy_icon zhy_icon-logout"></span>退出</button>
+                </div>
+            </header>
+
+            <main class="zhy_admin-content">
+                <!-- 统计卡片 -->
+                <section class="zhy_stat-grid">
+                    <div class="zhy_stat-card">
+                        <div class="zhy_stat-icon zhy_bg-blue"><span class="zhy_icon zhy_icon-user"></span></div>
+                        <div class="zhy_stat-info">
+                            <div class="zhy_stat-label">用户总数</div>
+                            <div class="zhy_stat-num" id="zhy_statUser">0</div>
+                        </div>
+                    </div>
+                    <div class="zhy_stat-card">
+                        <div class="zhy_stat-icon zhy_bg-green"><span class="zhy_icon zhy_icon-edit"></span></div>
+                        <div class="zhy_stat-info">
+                            <div class="zhy_stat-label">问题总数</div>
+                            <div class="zhy_stat-num" id="zhy_statQuestion">0</div>
+                        </div>
+                    </div>
+                    <div class="zhy_stat-card">
+                        <div class="zhy_stat-icon zhy_bg-orange"><span class="zhy_icon zhy_icon-comment"></span></div>
+                        <div class="zhy_stat-info">
+                            <div class="zhy_stat-label">回答总数</div>
+                            <div class="zhy_stat-num" id="zhy_statAnswer">0</div>
+                        </div>
+                    </div>
+                    <div class="zhy_stat-card">
+                        <div class="zhy_stat-icon zhy_bg-purple"><span class="zhy_icon zhy_icon-like"></span></div>
+                        <div class="zhy_stat-info">
+                            <div class="zhy_stat-label">评论总数</div>
+                            <div class="zhy_stat-num" id="zhy_statComment">0</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="zhy_dash-two">
+                    <!-- 话题分布柱状图（canvas 动画） -->
+                    <section class="zhy_admin-panel">
+                        <div class="zhy_admin-panel-hd"><span class="zhy_icon zhy_icon-fire"></span>话题提问分布</div>
+                        <div class="zhy_admin-panel-bd">
+                            <div class="zhy_chart-wrap">
+                                <canvas id="zhy_topicChart" width="620" height="320">您的浏览器不支持 canvas</canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 最近提问 -->
+                    <section class="zhy_admin-panel">
+                        <div class="zhy_admin-panel-hd"><span class="zhy_icon zhy_icon-time"></span>最近提问</div>
+                        <div class="zhy_admin-panel-bd" style="padding:0">
+                            <table class="zhy_admin-table">
+                                <thead>
+                                    <tr><th>标题</th><th>作者</th><th>浏览</th></tr>
+                                </thead>
+                                <tbody id="zhy_recentBody">
+                                    <tr><td colspan="3"><div class="zhy_loading">加载中……</div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="zhy_backtop" id="zhy_backtop" title="回到顶部"><span class="zhy_icon zhy_icon-arrow-up"></span></div>
+
+    <script src="../js/zhy_admin.js"></script>
+    <script src="../js/zhy_admin_index.js"></script>
+</body>
+</html>

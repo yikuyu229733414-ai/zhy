@@ -1,0 +1,5 @@
+# 姓名：张浩扬 | 学号：24001010302
+node_modules/
+backend/.env
+*.log
+.DS_Store

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 注册</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 18:12:00  模型：MiMo-V2.6-Pro  功能：注册页 —— 表单校验 + 图形验证码，密码 sha256 加盐加密存储，统一顶栏 + 表单交互动效 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+    <link rel="stylesheet" href="./css/zhy_inner.css">
+</head>
+<body>
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a href="./index.html">首页</a>
+                <a href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_topbar-actions" style="margin-left:auto">
+                <a href="./login.html" style="color:var(--zhy-blue)">登录</a>
+                <a href="./register.html" class="zhy_btn zhy_btn-ghost">注册</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="zhy_auth-wrap">
+        <div class="zhy_auth-card zhy_fade">
+            <h2>注册知乎模仿</h2>
+            <p class="zhy_auth-sub">创建账号，开启你的问答之旅</p>
+            <div class="zhy_form-msg" id="zhy_msg"></div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label">用户名</label>
+                <input class="zhy_input" id="zhy_username" placeholder="3~20 位字母、数字、中文或下划线">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label">昵称</label>
+                <input class="zhy_input" id="zhy_nickname" placeholder="你的显示名称">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label">密码</label>
+                <input class="zhy_input" id="zhy_password" type="password" placeholder="6~20 位密码">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label">确认密码</label>
+                <input class="zhy_input" id="zhy_password2" type="password" placeholder="再次输入密码">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label">图形验证码</label>
+                <div class="zhy_captcha-row">
+                    <input class="zhy_input" id="zhy_captcha" placeholder="输入图中字符">
+                    <img class="zhy_captcha-img" id="zhy_captchaImg" title="点击刷新">
+                </div>
+            </div>
+            <button class="zhy_btn zhy_auth-btn" id="zhy_submitBtn">注 册</button>
+            <div class="zhy_auth-foot">已有账号？<a href="./login.html">去登录</a></div>
+        </div>
+    </div>
+
+    <script src="./js/zhy_register.js"></script>
+</body>
+</html>

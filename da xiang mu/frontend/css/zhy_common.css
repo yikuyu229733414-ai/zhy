@@ -1,0 +1,179 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  模型：MiMo-V2.6-Pro  功能：知乎模仿通用样式（布局/导航/卡片/按钮/分页，PC 端） */
+:root {
+    --zhy-blue: #0084ff;
+    --zhy-blue-dark: #0066cc;
+    --zhy-bg: #f6f6f6;
+    --zhy-card: #ffffff;
+    --zhy-text: #1a1a1a;
+    --zhy-muted: #8590a6;
+    --zhy-border: #ebebeb;
+    --zhy-shadow: 0 1px 3px rgba(26, 32, 44, 0.08);
+    --zhy-radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    background: var(--zhy-bg);
+    color: var(--zhy-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ===== 顶部导航 ===== */
+.zhy_topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--zhy-card);
+    border-bottom: 1px solid var(--zhy-border);
+    box-shadow: var(--zhy-shadow);
+}
+.zhy_topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    height: 60px; display: flex; align-items: center; gap: 24px;
+}
+.zhy_logo { font-size: 26px; font-weight: 700; color: var(--zhy-blue); letter-spacing: 1px; }
+.zhy_logo span { color: var(--zhy-text); font-size: 14px; font-weight: 400; margin-left: 4px; }
+.zhy_nav { display: flex; gap: 22px; }
+.zhy_nav a { color: var(--zhy-text); font-size: 15px; padding: 18px 2px; position: relative; }
+.zhy_nav a:hover { color: var(--zhy-blue); }
+.zhy_nav a.zhy_on { color: var(--zhy-blue); }
+.zhy_nav a.zhy_on::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px;
+    height: 3px; background: var(--zhy-blue); border-radius: 2px;
+}
+.zhy_search {
+    flex: 1; max-width: 360px; height: 38px; display: flex; align-items: center;
+    background: #f0f2f5; border-radius: 20px; padding: 0 14px; gap: 8px;
+}
+.zhy_search input {
+    flex: 1; border: none; background: transparent; outline: none; font-size: 14px;
+}
+.zhy_search .zhy_icon { color: var(--zhy-muted); font-size: 18px; cursor: pointer; }
+.zhy_topbar-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.zhy_btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--zhy-blue); color: #fff; border: none;
+    padding: 8px 18px; border-radius: 6px; font-size: 14px; cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.zhy_btn:hover { background: var(--zhy-blue-dark); transform: translateY(-1px); }
+.zhy_btn-ghost { background: transparent; color: var(--zhy-blue); border: 1px solid var(--zhy-blue); }
+.zhy_btn-ghost:hover { background: rgba(0, 132, 255, 0.08); }
+.zhy_avatar {
+    width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--zhy-border);
+}
+
+/* ===== 页面主体 ===== */
+.zhy_container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+.zhy_layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+.zhy_card {
+    background: var(--zhy-card); border-radius: var(--zhy-radius);
+    box-shadow: var(--zhy-shadow); overflow: hidden; margin-bottom: 16px;
+}
+.zhy_card-hd {
+    padding: 14px 18px; border-bottom: 1px solid var(--zhy-border);
+    font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+}
+.zhy_card-hd .zhy_icon { color: var(--zhy-blue); }
+.zhy_card-bd { padding: 16px 18px; }
+
+/* ===== 问题列表项 ===== */
+.zhy_q-item {
+    padding: 18px; border-bottom: 1px solid var(--zhy-border); display: block;
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.zhy_q-item:last-child { border-bottom: none; }
+.zhy_q-item:hover {
+    background: #fafbfc; transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(26, 32, 44, 0.08);
+}
+.zhy_q-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--zhy-text); }
+.zhy_q-item:hover .zhy_q-title { color: var(--zhy-blue); }
+.zhy_q-excerpt {
+    color: var(--zhy-muted); font-size: 14px; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.zhy_q-meta { display: flex; align-items: center; gap: 18px; color: var(--zhy-muted); font-size: 13px; }
+.zhy_q-meta .zhy_icon { font-size: 15px; margin-right: 4px; }
+.zhy_q-author { display: flex; align-items: center; gap: 6px; }
+.zhy_q-author img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.zhy_tag {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    background: rgba(0, 132, 255, 0.1); color: var(--zhy-blue); font-size: 12px;
+}
+
+/* ===== 侧栏 ===== */
+.zhy_side-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--zhy-border); }
+.zhy_side-item:last-child { border-bottom: none; }
+.zhy_side-rank {
+    width: 22px; height: 22px; border-radius: 5px; background: var(--zhy-muted);
+    color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center;
+}
+.zhy_side-rank.zhy_top { background: #ff6b35; }
+.zhy_topic-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.zhy_topic-chip {
+    padding: 6px 14px; border-radius: 16px; background: #f0f2f5;
+    cursor: pointer; font-size: 13px; transition: all 0.2s ease;
+}
+.zhy_topic-chip:hover, .zhy_topic-chip.zhy_on { background: var(--zhy-blue); color: #fff; }
+
+/* ===== 分页 ===== */
+.zhy_pagination { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 20px; }
+.zhy_page-btn {
+    min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid var(--zhy-border);
+    background: #fff; border-radius: 6px; cursor: pointer; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.zhy_page-btn:hover { border-color: var(--zhy-blue); color: var(--zhy-blue); }
+.zhy_page-btn.zhy_on { background: var(--zhy-blue); color: #fff; border-color: var(--zhy-blue); }
+.zhy_page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== 空状态 / 加载 ===== */
+.zhy_empty { text-align: center; color: var(--zhy-muted); padding: 40px 0; }
+.zhy_loading { text-align: center; color: var(--zhy-muted); padding: 30px 0; }
+
+/* ===== 回到顶部（动画/transition） ===== */
+.zhy_backtop {
+    position: fixed; right: 30px; bottom: 40px; width: 46px; height: 46px;
+    background: var(--zhy-card); border: 1px solid var(--zhy-border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: var(--zhy-shadow); opacity: 0; visibility: hidden;
+    transform: translateY(10px); transition: all 0.3s ease;
+}
+.zhy_backtop.zhy_show { opacity: 1; visibility: visible; transform: translateY(0); }
+.zhy_backtop:hover { background: var(--zhy-blue); color: #fff; }
+.zhy_backtop .zhy_icon { font-size: 22px; }
+
+/* ===== 页脚 ===== */
+.zhy_footer { text-align: center; color: var(--zhy-muted); padding: 30px 0 40px; font-size: 13px; }
+
+/* ===== 入场动画（animation） ===== */
+@keyframes zhyFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.zhy_fade { animation: zhyFadeUp 0.6s ease both; }
+
+/* ===== 顶栏登录状态区（登录/注册 或 头像昵称） ===== */
+.zhy_user-area { display: flex; align-items: center; gap: 12px; }
+.zhy_user-login { color: var(--zhy-blue); font-size: 14px; }
+.zhy_user-login:hover { text-decoration: underline; }
+.zhy_user-chip {
+    display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px;
+    border-radius: 20px; background: #f0f2f5; cursor: pointer;
+    transition: background 0.2s ease;
+}
+.zhy_user-chip:hover { background: #e4e8ee; }
+.zhy_user-chip img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.zhy_user-chip b {
+    font-size: 13px; font-weight: 600; max-width: 90px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ===== 入场动画（滚动触发，JS 加 .zhy_show） ===== */
+.zhy_reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.zhy_reveal.zhy_show { opacity: 1; transform: translateY(0); }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 后台问题管理</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 17:44:00  重做时间：2026-12-03 18:15:00  模型：MiMo-V2.6-Pro  功能：admin 问题管理 —— 表格 + 搜索 + 分页 + 弹窗增删改查，表格行入场动效 -->
+    <link rel="stylesheet" href="../fonts/iconfont.css">
+    <link rel="stylesheet" href="../css/zhy_admin.css">
+</head>
+<body>
+    <div class="zhy_admin-wrap">
+        <aside class="zhy_admin-side">
+            <div class="zhy_admin-logo"><span class="zhy_icon zhy_icon-settings"></span>知乎模仿后台</div>
+            <nav class="zhy_admin-nav">
+                <a href="./index.html"><span class="zhy_icon zhy_icon-home"></span>仪表盘</a>
+                <a href="./users.html"><span class="zhy_icon zhy_icon-user"></span>用户管理</a>
+                <a href="./questions.html" class="zhy_on"><span class="zhy_icon zhy_icon-edit"></span>问题管理</a>
+                <a href="./answers.html"><span class="zhy_icon zhy_icon-comment"></span>回答管理</a>
+                <a href="../index.html"><span class="zhy_icon zhy_icon-book"></span>返回前台</a>
+            </nav>
+            <div class="zhy_admin-side-foot">© 2026 知乎模仿 · 高级网页设计I</div>
+        </aside>
+
+        <div class="zhy_admin-main">
+            <header class="zhy_admin-top">
+                <div class="zhy_admin-title">问题管理</div>
+                <div class="zhy_admin-top-right">
+                    <div class="zhy_admin-user">
+                        <img id="zhy_adminAvatar" src="../images/avatar_01.jpg" alt="头像">
+                        <b id="zhy_adminName">管理员</b>
+                    </div>
+                    <button class="zhy_btn zhy_btn-ghost zhy_btn-sm" id="zhy_adminLogoutBtn"><span class="zhy_icon zhy_icon-logout"></span>退出</button>
+                </div>
+            </header>
+
+            <main class="zhy_admin-content">
+                <div class="zhy_admin-toolbar">
+                    <div class="zhy_admin-search">
+                        <span class="zhy_icon zhy_icon-search"></span>
+                        <input id="zhy_keyword" placeholder="搜索问题标题 / 内容，回车查询">
+                    </div>
+                    <button class="zhy_btn zhy_btn-ghost" id="zhy_searchBtn">查 询</button>
+                    <button class="zhy_btn zhy_btn-ghost" id="zhy_resetBtn">重 置</button>
+                    <button class="zhy_btn" id="zhy_addBtn" style="margin-left:auto"><span class="zhy_icon zhy_icon-edit"></span>新增问题</button>
+                </div>
+
+                <section class="zhy_admin-panel">
+                    <div class="zhy_admin-panel-bd" style="padding:0">
+                        <table class="zhy_admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th><th>标题</th><th>话题</th><th>作者</th>
+                                    <th>浏览</th><th>赞同</th><th>回答数</th><th>发布时间</th><th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="zhy_tableBody">
+                                <tr><td colspan="9"><div class="zhy_loading">加载中……</div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="zhy_pagination" id="zhy_pagination"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 新增 / 编辑问题弹窗 -->
+    <div class="zhy_modal-mask" id="zhy_questionModal">
+        <div class="zhy_modal">
+            <div class="zhy_modal-hd">
+                <span id="zhy_modalTitle">新增问题</span>
+                <button class="zhy_modal-close" id="zhy_modalClose">×</button>
+            </div>
+            <div class="zhy_modal-bd">
+                <div class="zhy_form-msg zhy_err" id="zhy_modalMsg"></div>
+                <div class="zhy_form-row">
+                    <label class="zhy_form-label zhy_req">标题</label>
+                    <input class="zhy_input" id="zhy_formTitle" placeholder="5~100 字问题标题">
+                </div>
+                <div class="zhy_form-row">
+                    <label class="zhy_form-label zhy_req">话题</label>
+                    <select class="zhy_select" id="zhy_formTopic"></select>
+                </div>
+                <div class="zhy_form-row">
+                    <label class="zhy_form-label">详细描述</label>
+                    <textarea class="zhy_textarea" id="zhy_formContent" placeholder="问题详细描述（选填，≤2000 字）"></textarea>
+                </div>
+            </div>
+            <div class="zhy_modal-ft">
+                <button class="zhy_btn zhy_btn-ghost" id="zhy_modalCancel">取 消</button>
+                <button class="zhy_btn" id="zhy_modalSave">保 存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="zhy_backtop" id="zhy_backtop" title="回到顶部"><span class="zhy_icon zhy_icon-arrow-up"></span></div>
+
+    <script src="../js/zhy_admin.js"></script>
+    <script src="../js/zhy_admin_questions.js"></script>
+</body>
+</html>

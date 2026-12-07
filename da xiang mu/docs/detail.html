@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 问题详情</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 18:12:00  模型：MiMo-V2.6-Pro  功能：内容/详情页（三级页面）—— 通过 URL ?id= 加载问题+回答+评论，支持点赞/收藏/回答/评论，登录态顶栏 + 动作按钮动效 + 入场动画 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+    <link rel="stylesheet" href="./css/zhy_inner.css">
+</head>
+<body>
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a href="./index.html">首页</a>
+                <a href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_search">
+                <input id="zhy_searchInput" type="text" placeholder="搜索问题">
+                <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn"></span>
+            </div>
+            <div class="zhy_topbar-actions">
+                <button class="zhy_btn" onclick="location.href='./ask.html'"><span class="zhy_icon zhy_icon-edit"></span>提问</button>
+                <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_detail.js 渲染） -->
+                <div class="zhy_user-area" id="zhy_userArea">
+                    <a class="zhy_user-login" href="./login.html">登录</a>
+                    <a class="zhy_btn zhy_btn-ghost zhy_user-reg" href="./register.html">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="zhy_container">
+        <div class="zhy_detail">
+            <!-- 左：问题详情 + 回答 -->
+            <section>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_q-head" id="zhy_qHead"><div class="zhy_loading">加载中……</div></div>
+                    <div class="zhy_action-bar" id="zhy_actionBar">
+                        <div class="zhy_action" id="zhy_btnVote"><span class="zhy_icon zhy_icon-like"></span><span id="zhy_voteCount">0</span> 赞同</div>
+                        <div class="zhy_action" id="zhy_btnFav"><span class="zhy_icon zhy_icon-star"></span>收藏</div>
+                        <div class="zhy_action" id="zhy_btnComment"><span class="zhy_icon zhy_icon-comment"></span>写回答</div>
+                    </div>
+                </div>
+
+                <!-- 写回答 -->
+                <div class="zhy_card" id="zhy_answerCard" style="display:none">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-edit"></span>写下你的回答</div>
+                    <div class="zhy_card-bd">
+                        <textarea class="zhy_input" id="zhy_answerInput" placeholder="分享你的观点……"></textarea>
+                        <div style="text-align:right;margin-top:10px">
+                            <button class="zhy_btn" id="zhy_submitAnswer">提交回答</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-comment"></span><span id="zhy_answerCount">回答</span></div>
+                    <div id="zhy_answerList"><div class="zhy_loading">加载回答中……</div></div>
+                </div>
+            </section>
+
+            <!-- 右：侧栏 -->
+            <aside>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>相关话题</div>
+                    <div class="zhy_card-bd"><div class="zhy_topic-grid" id="zhy_sideTopics"></div></div>
+                </div>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-bd" style="text-align:center">
+                        <p style="color:var(--zhy-muted);font-size:13px">张浩扬 · 24001010302</p>
+                        <p style="color:var(--zhy-muted);font-size:12px">高级网页设计I · 期末大作业</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="zhy_backtop" id="zhy_backtop"><span class="zhy_icon zhy_icon-arrow-up"></span></div>
+    <footer class="zhy_footer">© 2026 知乎网站模仿 · 张浩扬 · 高级网页设计I 期末大作业</footer>
+
+    <script src="./js/zhy_detail.js"></script>
+</body>
+</html>

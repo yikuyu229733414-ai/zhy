@@ -1,0 +1,98 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 17:57:20  模型：MiMo-V2.6-Pro  功能：首页样式（轮播图/话题筛选/问题流/侧栏/动效） */
+.zhy_banner-wrap { background: var(--zhy-card); border-bottom: 1px solid var(--zhy-border); }
+.zhy_banner {
+    position: relative; max-width: 1200px; margin: 0 auto; height: 300px;
+    overflow: hidden;
+}
+.zhy_banner-slide {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease;
+}
+.zhy_banner-slide.zhy_on { opacity: 1; }
+.zhy_banner-slide img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.06); transition: transform 6s ease;
+}
+.zhy_banner-slide.zhy_on img { transform: scale(1); }
+.zhy_banner-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 26px 90px 26px 30px; color: #fff; font-size: 22px; font-weight: 600;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    transform: translateY(12px); opacity: 0; transition: all 0.6s ease 0.15s;
+}
+.zhy_banner-slide.zhy_on .zhy_banner-cap { transform: translateY(0); opacity: 1; }
+.zhy_banner-tag {
+    display: inline-block; margin-right: 12px; padding: 3px 12px; border-radius: 14px;
+    background: var(--zhy-blue); font-size: 13px; font-weight: 400; vertical-align: middle;
+}
+/* 轮播箭头 */
+.zhy_banner-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px; border: none; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35); color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: all 0.3s ease;
+}
+.zhy_banner:hover .zhy_banner-arrow { opacity: 1; }
+.zhy_banner-arrow:hover { background: var(--zhy-blue); }
+.zhy_banner-prev { left: 18px; }
+.zhy_banner-prev .zhy_icon { transform: rotate(-90deg); }
+.zhy_banner-next { right: 18px; }
+.zhy_banner-next .zhy_icon { transform: rotate(90deg); }
+.zhy_banner-dots {
+    position: absolute; right: 24px; bottom: 18px; display: flex; gap: 8px;
+}
+.zhy_banner-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.5);
+    cursor: pointer; transition: all 0.3s ease;
+}
+.zhy_banner-dot.zhy_on { background: #fff; width: 24px; border-radius: 5px; }
+
+/* ===== 问题流话题筛选 tabs ===== */
+.zhy_feed-tabs { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.zhy_feed-tab {
+    border: none; background: transparent; cursor: pointer;
+    padding: 5px 14px; border-radius: 15px; font-size: 13px; color: var(--zhy-muted);
+    transition: all 0.25s ease;
+}
+.zhy_feed-tab:hover { color: var(--zhy-blue); background: rgba(0, 132, 255, 0.08); }
+.zhy_feed-tab.zhy_on { background: var(--zhy-blue); color: #fff; }
+
+/* ===== 问题卡片 ===== */
+#zhy_qList { min-height: 200px; }
+
+/* 列表切换/加载时淡入 */
+.zhy_feed-anim { animation: zhyFeedIn 0.45s ease both; }
+@keyframes zhyFeedIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 加载更多 / 到底提示 ===== */
+.zhy_feed-foot { padding: 14px 18px 20px; text-align: center; }
+.zhy_loadmore { min-width: 180px; justify-content: center; }
+.zhy_feed-end { color: var(--zhy-muted); font-size: 13px; }
+
+/* ===== 侧栏：发帖入口 ===== */
+.zhy_ask-cta { text-align: center; padding: 24px 18px !important; }
+.zhy_ask-cta-title { font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.zhy_ask-cta-title .zhy_icon { color: var(--zhy-blue); }
+.zhy_ask-cta-sub { color: var(--zhy-muted); font-size: 13px; margin: 8px 0 14px; }
+
+/* ===== 侧栏：关于 ===== */
+.zhy_about-box { text-align: center; color: var(--zhy-muted); font-size: 13px; }
+.zhy_about-box p { margin: 3px 0; }
+.zhy_about-title { color: var(--zhy-text); font-size: 15px; font-weight: 600; }
+.zhy_about-stack { font-size: 12px; opacity: 0.8; }
+
+/* ===== 热榜 ===== */
+.zhy_hot-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--zhy-border); }
+.zhy_hot-item:last-child { border-bottom: none; }
+.zhy_hot-title { flex: 1; font-size: 13px; color: var(--zhy-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhy_hot-title:hover { color: var(--zhy-blue); }
+.zhy_hot-views { font-size: 12px; color: var(--zhy-muted); display: flex; align-items: center; gap: 3px; }
+
+@media (max-width: 900px) {
+    .zhy_layout { grid-template-columns: 1fr; }
+    .zhy_banner { height: 200px; }
+    .zhy_banner-cap { font-size: 16px; padding: 16px; }
+}

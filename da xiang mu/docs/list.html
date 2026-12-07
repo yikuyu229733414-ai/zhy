@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 发现</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 18:12:00  模型：MiMo-V2.6-Pro  功能：栏目/列表页（二级页面）—— 话题筛选 + 搜索 + 分页的问题列表，登录态顶栏 + 卡片动效 + 入场动画，数据来自 MySQL 接口 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a href="./index.html">首页</a>
+                <a class="zhy_on" href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_search">
+                <input id="zhy_searchInput" type="text" placeholder="搜索问题">
+                <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn"></span>
+            </div>
+            <div class="zhy_topbar-actions">
+                <button class="zhy_btn" onclick="location.href='./ask.html'"><span class="zhy_icon zhy_icon-edit"></span>提问</button>
+                <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_list.js 渲染） -->
+                <div class="zhy_user-area" id="zhy_userArea">
+                    <a class="zhy_user-login" href="./login.html">登录</a>
+                    <a class="zhy_btn zhy_btn-ghost zhy_user-reg" href="./register.html">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="zhy_container">
+        <div class="zhy_layout">
+            <!-- 左：筛选 + 列表 -->
+            <section>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>问题列表</div>
+                    <!-- 话题筛选（tab） -->
+                    <div style="padding:14px 18px;border-bottom:1px solid var(--zhy-border)">
+                        <div class="zhy_topic-grid" id="zhy_topicFilter">
+                            <span class="zhy_topic-chip zhy_on" data-id="0">全部</span>
+                        </div>
+                    </div>
+                    <div id="zhy_qList"><div class="zhy_loading">加载中……</div></div>
+                    <!-- 分页 -->
+                    <div class="zhy_pagination" id="zhy_pagination"></div>
+                </div>
+            </section>
+
+            <!-- 右：侧栏 -->
+            <aside>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-fire"></span>热门话题</div>
+                    <div class="zhy_card-bd"><div class="zhy_topic-grid" id="zhy_sideTopics"></div></div>
+                </div>
+                <div class="zhy_card zhy_reveal">
+                    <div class="zhy_card-bd" style="text-align:center">
+                        <p style="color:var(--zhy-muted);font-size:13px">张浩扬 · 24001010302</p>
+                        <p style="color:var(--zhy-muted);font-size:12px">数据来自本地 MySQL（zhy_zhihu）</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="zhy_backtop" id="zhy_backtop" title="回到顶部"><span class="zhy_icon zhy_icon-arrow-up"></span></div>
+    <footer class="zhy_footer">© 2026 知乎网站模仿 · 张浩扬 · 高级网页设计I 期末大作业</footer>
+
+    <script src="./js/zhy_list.js"></script>
+</body>
+</html>

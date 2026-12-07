@@ -1,0 +1,39 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  模型：MiMo-V2.6-Pro  功能：本地图标字体 iconfont（字体文件 iconfont.woff2 / iconfont.ttf，配套 CSS，供页面 ≥3 处引用） */
+
+@font-face {
+    font-family: "iconfont";
+    src: url("iconfont.woff2") format("woff2"),
+         url("iconfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+/* 图标基类：使用 class="zhy_icon zhy_icon-xxx" */
+.zhy_icon {
+    font-family: "iconfont" !important;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    speak: never;
+    display: inline-block;
+}
+
+.zhy_icon-home::before      { content: "\ee26"; }  /* 首页 */
+.zhy_icon-search::before    { content: "\f0d1"; }  /* 搜索 */
+.zhy_icon-user::before      { content: "\f264"; }  /* 用户/我的 */
+.zhy_icon-like::before      { content: "\f207"; }  /* 点赞 */
+.zhy_icon-comment::before   { content: "\eb51"; }  /* 评论 */
+.zhy_icon-star::before      { content: "\f18b"; }  /* 收藏 */
+.zhy_icon-edit::before      { content: "\f04a"; }  /* 提问/编辑 */
+.zhy_icon-fire::before      { content: "\ed33"; }  /* 热榜 */
+.zhy_icon-eye::before       { content: "\ecb5"; }  /* 浏览 */
+.zhy_icon-time::before      { content: "\f20f"; }  /* 时间 */
+.zhy_icon-arrow-up::before  { content: "\ea78"; }  /* 回到顶部 */
+.zhy_icon-more::before      { content: "\ef79"; }  /* 更多 */
+.zhy_icon-settings::before  { content: "\f0e6"; }  /* 设置 */
+.zhy_icon-logout::before    { content: "\eedc"; }  /* 退出 */
+.zhy_icon-book::before      { content: "\ead3"; }  /* 话题/专栏 */
+.zhy_icon-image::before     { content: "\ee4b"; }  /* 图片 */

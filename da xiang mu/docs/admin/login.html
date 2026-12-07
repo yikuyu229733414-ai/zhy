@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 后台登录</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 17:32:00  重做时间：2026-12-03 18:15:00  模型：MiMo-V2.6-Pro  功能：admin 后台登录页 —— 图形验证码登录 + 仅 admin 角色可进入后台，卡片入场动效 -->
+    <link rel="stylesheet" href="../fonts/iconfont.css">
+    <link rel="stylesheet" href="../css/zhy_admin.css">
+</head>
+<body>
+    <div class="zhy_login-bg">
+        <div class="zhy_login-card">
+            <div class="zhy_login-logo"><span class="zhy_icon zhy_icon-settings"></span>知乎模仿 · 后台管理</div>
+            <p class="zhy_login-sub">仅管理员账号可登录，请使用 admin 账号进入系统</p>
+            <div class="zhy_form-msg zhy_err" id="zhy_msg"></div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label zhy_req">管理员账号</label>
+                <input class="zhy_input" id="zhy_username" placeholder="请输入用户名">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label zhy_req">密码</label>
+                <input class="zhy_input" id="zhy_password" type="password" placeholder="请输入密码">
+            </div>
+            <div class="zhy_form-row">
+                <label class="zhy_form-label zhy_req">图形验证码</label>
+                <div class="zhy_captcha-row">
+                    <input class="zhy_input" id="zhy_captcha" placeholder="输入图中字符">
+                    <img class="zhy_captcha-img" id="zhy_captchaImg" title="点击刷新">
+                </div>
+            </div>
+            <button class="zhy_btn zhy_login-btn" id="zhy_submitBtn">进 入 后 台</button>
+            <div class="zhy_login-foot"><a href="../index.html">← 返回前台首页</a></div>
+        </div>
+    </div>
+
+    <script src="../js/zhy_admin_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - 提问</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 16:47:57  重做时间：2026-12-03 18:12:00  模型：MiMo-V2.6-Pro  功能：提问页（登录拦截 + 表单校验 + 话题选择 + 发布问题跳详情），登录态顶栏 + 表单交互动效 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+    <link rel="stylesheet" href="./css/zhy_inner.css">
+    <link rel="stylesheet" href="./css/zhy_ask.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a href="./index.html">首页</a>
+                <a href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_search">
+                <input id="zhy_searchInput" type="text" placeholder="搜索问题">
+                <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn"></span>
+            </div>
+            <div class="zhy_topbar-actions">
+                <a class="zhy_btn" href="./ask.html"><span class="zhy_icon zhy_icon-edit"></span>提问</a>
+                <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_ask.js 渲染） -->
+                <div class="zhy_user-area" id="zhy_userArea">
+                    <a class="zhy_user-login" href="./login.html">登录</a>
+                    <a class="zhy_btn zhy_btn-ghost zhy_user-reg" href="./register.html">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="zhy_container">
+        <div class="zhy_layout">
+            <!-- 左：提问表单 -->
+            <section class="zhy_fade">
+                <div class="zhy_card zhy_ask-card">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-edit"></span>提出你的问题</div>
+                    <div class="zhy_card-bd">
+                        <div class="zhy_form-row">
+                            <label class="zhy_form-label" for="zhy_title">问题标题 <span class="zhy_must">*</span></label>
+                            <input class="zhy_input" id="zhy_title" type="text" maxlength="100" placeholder="一句话说清你的问题，以问号结尾更佳">
+                            <div class="zhy_char-count"><span id="zhy_titleCount">0</span>/100（5~100 字）</div>
+                        </div>
+                        <div class="zhy_form-row">
+                            <label class="zhy_form-label" for="zhy_topic">选择话题 <span class="zhy_must">*</span></label>
+                            <select class="zhy_input" id="zhy_topic">
+                                <option value="">请选择话题</option>
+                            </select>
+                        </div>
+                        <div class="zhy_form-row">
+                            <label class="zhy_form-label" for="zhy_content">问题描述（选填）</label>
+                            <textarea class="zhy_input" id="zhy_content" rows="6" maxlength="2000" placeholder="补充问题背景、条件或你想了解的具体方向，方便大家更好地回答"></textarea>
+                            <div class="zhy_char-count"><span id="zhy_contentCount">0</span>/2000</div>
+                        </div>
+                        <div class="zhy_form-msg" id="zhy_msg"></div>
+                        <button class="zhy_btn zhy_auth-btn" id="zhy_submitBtn">发布问题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右：提问建议 -->
+            <aside class="zhy_fade">
+                <div class="zhy_card">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>提问建议</div>
+                    <div class="zhy_card-bd">
+                        <ul class="zhy_ask-tips">
+                            <li>标题用一句话概括你的疑惑，尽量以问号结尾</li>
+                            <li>选择准确的话题，让感兴趣的人看到你的问题</li>
+                            <li>描述里补充背景和条件，回答会更有针对性</li>
+                            <li>发布后可在「我的提问」中查看和管理</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zhy_card">
+                    <div class="zhy_card-bd" style="text-align:center">
+                        <p style="color:var(--zhy-muted);font-size:13px">张浩扬 · 24001010302</p>
+                        <p style="color:var(--zhy-muted);font-size:12px">数据来自本地 MySQL（zhy_zhihu）</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="zhy_footer">© 2026 知乎网站模仿 · 张浩扬 · 高级网页设计I 期末大作业</footer>
+
+    <script src="./js/zhy_ask.js"></script>
+</body>
+</html>

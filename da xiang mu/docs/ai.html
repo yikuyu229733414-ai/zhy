@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎模仿 - AI 智能摘要</title>
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 17:11:41  重做时间：2026-12-03 18:12:00  模型：MiMo-V2.6-Pro  功能：AI 智能摘要页（大模型 LLM 功能：选问题/自由文本生成摘要 + 打字机输出），登录态顶栏 + 入场动效 -->
+    <link rel="stylesheet" href="./fonts/iconfont.css">
+    <link rel="stylesheet" href="./css/zhy_common.css">
+    <link rel="stylesheet" href="./css/zhy_inner.css">
+    <link rel="stylesheet" href="./css/zhy_ai.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="zhy_topbar">
+        <div class="zhy_topbar-inner">
+            <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
+            <nav class="zhy_nav">
+                <a href="./index.html">首页</a>
+                <a href="./list.html">发现</a>
+                <a href="./list.html">话题</a>
+                <a href="./search.html">搜索</a>
+                <a class="zhy_on" href="./ai.html">AI</a>
+            </nav>
+            <div class="zhy_search">
+                <input id="zhy_searchInput" type="text" placeholder="搜索问题">
+                <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn"></span>
+            </div>
+            <div class="zhy_topbar-actions">
+                <a class="zhy_btn" href="./ask.html"><span class="zhy_icon zhy_icon-edit"></span>提问</a>
+                <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_ai.js 渲染） -->
+                <div class="zhy_user-area" id="zhy_userArea">
+                    <a class="zhy_user-login" href="./login.html">登录</a>
+                    <a class="zhy_btn zhy_btn-ghost zhy_user-reg" href="./register.html">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="zhy_container">
+        <!-- AI 横幅 -->
+        <div class="zhy_ai-hero zhy_fade">
+            <h2><span class="zhy_icon zhy_icon-robot"></span>AI 智能摘要</h2>
+            <p>基于大模型，一键生成问题或文本的中文摘要，快速抓住重点</p>
+        </div>
+
+        <div class="zhy_layout">
+            <!-- 左：生成区 -->
+            <section class="zhy_fade">
+                <div class="zhy_card">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-edit"></span>生成摘要</div>
+                    <!-- tab 切换 -->
+                    <div class="zhy_ai-tabs">
+                        <div class="zhy_ai-tab zhy_on" data-pane="q"><span class="zhy_icon zhy_icon-book"></span>选择问题</div>
+                        <div class="zhy_ai-tab" data-pane="free"><span class="zhy_icon zhy_icon-edit"></span>自由文本</div>
+                    </div>
+                    <div class="zhy_card-bd">
+                        <!-- 面板1：选择问题 -->
+                        <div class="zhy_ai-pane zhy_on" id="zhy_paneQ">
+                            <select class="zhy_input" id="zhy_qSelect">
+                                <option value="">请选择一个问题</option>
+                            </select>
+                            <div class="zhy_ai-preview" id="zhy_qPreview">选择问题后，这里会显示问题内容预览</div>
+                        </div>
+                        <!-- 面板2：自由文本 -->
+                        <div class="zhy_ai-pane" id="zhy_paneFree">
+                            <textarea class="zhy_input" id="zhy_freeText" rows="6" maxlength="5000" placeholder="粘贴或输入需要生成摘要的文本（不超过 5000 字）"></textarea>
+                            <div class="zhy_char-count"><span id="zhy_freeCount">0</span>/5000</div>
+                        </div>
+                        <div class="zhy_form-msg" id="zhy_msg"></div>
+                        <button class="zhy_btn zhy_auth-btn" id="zhy_genBtn"><span class="zhy_icon zhy_icon-robot"></span>生成摘要</button>
+
+                        <!-- 摘要输出（打字机效果） -->
+                        <div class="zhy_ai-out-wrap">
+                            <div class="zhy_ai-out-hd"><span class="zhy_icon zhy_icon-robot"></span>摘要结果</div>
+                            <div class="zhy_ai-out" id="zhy_aiOut">生成的摘要会显示在这里</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右：说明侧栏 -->
+            <aside class="zhy_fade">
+                <div class="zhy_card">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>使用说明</div>
+                    <div class="zhy_card-bd">
+                        <ul class="zhy_ask-tips">
+                            <li>「选择问题」模式：从站内问题中选一个，自动摘要其标题与描述</li>
+                            <li>「自由文本」模式：粘贴任意文本（≤5000 字）生成摘要</li>
+                            <li>摘要由大模型实时生成，约需几秒，请耐心等待</li>
+                            <li>生成结果仅供学习参考，请自行核对关键信息</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zhy_card">
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-fire"></span>模型信息</div>
+                    <div class="zhy_card-bd">
+                        <p class="zhy_ai-model">大模型：DeepSeek-V4-Flash</p>
+                        <p class="zhy_ai-model">服务：硅基流动 SiliconFlow</p>
+                        <p class="zhy_ai-model">调用方式：服务端 REST API（密钥不暴露给前端）</p>
+                    </div>
+                </div>
+                <div class="zhy_card">
+                    <div class="zhy_card-bd" style="text-align:center">
+                        <p style="color:var(--zhy-muted);font-size:13px">张浩扬 · 24001010302</p>
+                        <p style="color:var(--zhy-muted);font-size:12px">数据来自本地 MySQL（zhy_zhihu）</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="zhy_footer">© 2026 知乎网站模仿 · 张浩扬 · 高级网页设计I 期末大作业</footer>
+
+    <script src="./js/zhy_ai.js"></script>
+</body>
+</html>

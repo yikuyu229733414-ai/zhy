@@ -1,0 +1,52 @@
+/* 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 17:11:41  模型：MiMo-V2.6-Pro  功能：AI 智能摘要页样式（横幅/tab/输出区/打字机光标） */
+.zhy_ai-hero {
+    background: linear-gradient(135deg, #6d28d9, var(--zhy-blue));
+    border-radius: var(--zhy-radius); padding: 26px 32px; margin-bottom: 20px; color: #fff;
+}
+.zhy_ai-hero h2 { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.zhy_ai-hero p { margin-top: 6px; opacity: 0.9; font-size: 14px; }
+
+/* tab 切换 */
+.zhy_ai-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--zhy-border); padding: 0 18px; }
+.zhy_ai-tab {
+    padding: 12px 20px; cursor: pointer; font-size: 14px; color: var(--zhy-muted);
+    border-bottom: 2px solid transparent; transition: all 0.2s ease; display: flex; align-items: center; gap: 6px;
+}
+.zhy_ai-tab:hover { color: var(--zhy-blue); }
+.zhy_ai-tab.zhy_on { color: var(--zhy-blue); border-bottom-color: var(--zhy-blue); }
+.zhy_ai-pane { display: none; padding-top: 4px; }
+.zhy_ai-pane.zhy_on { display: block; }
+
+/* 问题预览 */
+.zhy_ai-preview {
+    margin-top: 12px; padding: 12px 14px; background: #f8fafc; border: 1px dashed var(--zhy-border);
+    border-radius: 6px; color: var(--zhy-muted); font-size: 13px; line-height: 1.8; min-height: 48px; white-space: pre-wrap;
+}
+
+/* 字数统计 */
+.zhy_char-count { text-align: right; color: var(--zhy-muted); font-size: 12px; margin-top: 4px; }
+
+/* 摘要输出区 */
+.zhy_ai-out-wrap { margin-top: 20px; border: 1px solid var(--zhy-border); border-radius: 8px; overflow: hidden; }
+.zhy_ai-out-hd {
+    padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid var(--zhy-border);
+    font-size: 13px; font-weight: 600; color: var(--zhy-muted); display: flex; align-items: center; gap: 6px;
+}
+.zhy_ai-out-hd .zhy_icon { color: var(--zhy-blue); }
+.zhy_ai-out {
+    padding: 16px; min-height: 110px; font-size: 14px; line-height: 1.9; color: #333; white-space: pre-wrap;
+}
+.zhy_ai-out.zhy_wait { color: var(--zhy-muted); }
+.zhy_ai-out.zhy_err { color: #e03131; }
+
+/* 打字机光标（animation） */
+.zhy_ai-cursor {
+    display: inline-block; width: 8px; height: 16px; background: var(--zhy-blue);
+    vertical-align: -2px; margin-left: 2px; animation: zhyBlink 0.8s step-end infinite;
+}
+@keyframes zhyBlink {
+    50% { opacity: 0; }
+}
+
+/* 模型信息 */
+.zhy_ai-model { color: var(--zhy-muted); font-size: 13px; padding: 3px 0; }

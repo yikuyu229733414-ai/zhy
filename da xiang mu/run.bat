@@ -1,16 +1,17 @@
-rem 姓名：张浩扬 学号：24001010302 时间：2026-12-03 大模型：Xiaomi MiMo-V2.6-Pro
+rem Name: Zhang Haoyang (24001010302) | Model: MiMo-V2.6-Pro | Time: 2026-12-03
+rem Function: start the backend of the Zhihu-clone course project (port 8303)
 @echo off
-title 知乎网站模仿 - 后端服务
+title Zhihu-Clone Backend (port 8303)
 cd /d "%~dp0backend"
 if not exist "app.js" (
-  echo [错误] 未找到 backend\app.js，请在 da xiang mu 目录下运行本脚本。
+  echo [ERROR] backend\app.js not found. Please run this bat inside the "da xiang mu" folder.
   pause
   exit /b 1
 )
 echo ============================================
-echo   知乎网站模仿（期末大作业）后端启动中
-echo   服务地址: http://localhost:8303
-echo   按 Ctrl+C 可停止服务
+  echo   Zhihu-Clone backend is starting...
+  echo   URL : http://localhost:8303
+  echo   Stop: press Ctrl+C or close this window
 echo ============================================
 node app.js
 pause

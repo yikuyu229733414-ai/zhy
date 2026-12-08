@@ -8,3 +8,6 @@ node_modules/
 # zhy 24001010302 原独立仓库历史备份（嵌套 .git 重命名而来），不纳入版本管理
 .git_zhy_history/
 npminstall-debug.log
+
+# Word 临时锁文件
+~$*

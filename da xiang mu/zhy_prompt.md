@@ -86,3 +86,10 @@
 - 使用模型：MiMo-V2.6-Pro
 - 本次提示词原文：好的，执行吧
 - 任务说明：将 run.bat 纯 ASCII 修复版与任务日志同步推送到 GitHub 仓库。
+
+---
+
+## 2026-12-08 16:35:00
+- 使用模型：MiMo-V2.6-Pro
+- 本次提示词原文：好的，执行吧（经确认：推送剩余文件到 GitHub）
+- 任务说明：将工作区剩余改动（报告 docx、yuan_prompt.md、docs/yl_* 等）全部提交推送到 GitHub；Word 临时锁文件加入 .gitignore 不提交。

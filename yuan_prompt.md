@@ -240,6 +240,16 @@
 
 ---
 ## 任务记录
+---
+## 2026-12-07 14:10:00 | 模型：Tencent Hunyuan Hy
+- 本次提示词原文：@实验指导书.docx @项目报告.doc 根据我的项目完成这个报告 不是在 大作业里的
+
+---
+## 2026-12-07 14:31:05 | 模型：Tencent Hunyuan Hy
+- 本次提示词原文：@LLM应用设计-实验指导书.docx @LLM应用设计-项目报告.doc 还有这个
+
+---
+## 任务记录
 - 当前时间：2026-11-26 13:37:24
 - 使用的模型：MiMo-V2.6-Pro（Xiaomi MiMo-V2.6-Pro）
 - 本次提示词原文：完成-个基于supabase的ai聊天功能，llm api调用写在edge function里，我的api-key是:******（对话中已脱敏，实际使用 backend/.env 中已保存的 LLM_API_KEY）。curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_API_KEY" -d '{"model": "deepseek-ai/DeepSeek-V4-Flash","messages":[{"role":"system","content":"你是一个有用的助手"},{"role":"user","content":"你好，请介绍一下你自己"}]}'
@@ -261,6 +271,11 @@
 - 当前时间：2026-11-26 14:02:54
 - 使用的模型：MiMo-V2.6-Pro（Xiaomi MiMo-V2.6-Pro）
 - 本次提示词原文：做的是我张浩扬的（更正：简历身份改为张浩扬，项目经历对齐本人的知乎网站模仿三级项目，重新推送 GitHub）
+
+---
+---
+## 2026-12-07 14:15:27 | 模型：Tencent Hunyuan Hy
+- 本次提示词原文：@实验指导书 图像解决方案.docx @项目报告 图像解决方案.doc 完成这个 放到GAO JI wang ye she ji 里
 
 ---
 ## 任务记录

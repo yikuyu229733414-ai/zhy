@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "zhy_zhihu_mobile",
+  "version": "1.0.0",
+  "description": "知乎模仿 HarmonyOS 移动端（高级网页设计I 期末大作业 · 张浩扬 24001010302）",
+  "main": "",
+  "author": "张浩扬",
+  "license": "",
+  "dependencies": {},
+  "devDependencies": {}
+}

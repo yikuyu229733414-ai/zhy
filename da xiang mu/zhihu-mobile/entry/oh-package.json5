@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "知乎模仿移动端主模块",
+  "main": "",
+  "author": "张浩扬",
+  "license": "",
+  "dependencies": {}
+}

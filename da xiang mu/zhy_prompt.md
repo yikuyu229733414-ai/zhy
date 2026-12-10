@@ -114,3 +114,10 @@
 - 使用模型：MiMo-V2.6-Pro
 - 本次提示词原文：devco studio 打不开那个zhihu-mobile 文件夹，给我修改成每次打开软件都是我的项目文件夹
 - 任务说明：① zhihu-mobile 配置升级为 DevEco 6.1.1/API 24（modelVersion 6.1.1 + targetSdkVersion 6.1.1(24)），hvigor 构建验证通过；② 修改桌面与开始菜单 DevEco 快捷方式，启动时自动打开 zhihu-mobile 项目。
+
+---
+
+## 2026-12-10 15:55:00
+- 使用模型：MiMo-V2.6-Pro
+- 本次提示词原文：重新生成大纲去掉展示手机端的环节
+- 任务说明：重新生成《视频演示大纲.txt》，删去第 7 幕收尾中的手机端（DevEco 鸿蒙 App）展示环节，后台管理延长至 25 秒。

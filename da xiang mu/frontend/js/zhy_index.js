@@ -23,22 +23,24 @@
             .catch(function () {});
     }
 
-    // ===== 工具：渲染问题项（1:1 操作条：赞同/评论/喜欢/收藏/分享） =====
-    function zhy_fmt(zhy_v) { return String(zhy_v || '').replace('T', ' ').slice(0, 16); }
+    // ===== 工具：渲染问题项（1:1 操作条：赞同分割钮/评论/喜欢/收藏/分享/更多） =====
+    function zhy_fmt(zhy_v) { return String(zhy_v || '').replace('T', ' ').slice(0, 10); }
     function zhy_qItemHtml(zhy_q) {
         var zhy_excerpt = zhy_q.content ? String(zhy_q.content).slice(0, 90) : '（暂无描述）';
-        return '<div class="zhy_q-item"><a class="zhy_q-link" href="./detail.html?id=' + zhy_q.id + '">' +
+        var zhy_author = zhy_q.author_name || '匿名';
+        return '<div class="zhy_q-item">' +
+            '<a class="zhy_q-link" href="./detail.html?id=' + zhy_q.id + '">' +
             '<div class="zhy_q-title">' + zhy_q.title + '</div>' +
-            '<div class="zhy_q-excerpt">' + zhy_excerpt + '<span class="zhy_q-more">阅读全文 ▾</span></div></a>' +
+            '<div class="zhy_q-excerpt"><b>' + zhy_author + '：</b>' + zhy_excerpt + '<span class="zhy_q-more">阅读全文 ▾</span></div></a>' +
             '<div class="zhy_q-actions">' +
-            '<button class="zhy_act-btn zhy_act-split zhy_vote-btn"><span class="zhy_icon zhy_icon-like"></span>赞同 ' + (zhy_q.votes || 0) + '</button>' +
-            '<button class="zhy_act-btn zhy_act-vote-more">▾</button>' +
+            '<button class="zhy_act-btn zhy_act-agree zhy_vote-btn"><span class="zhy_icon zhy_icon-like"></span>赞同 ' + (zhy_q.votes || 0) + '</button>' +
+            '<button class="zhy_act-btn zhy_act-more">▾</button>' +
             '<a class="zhy_act-btn zhy_act-ghost" href="./detail.html?id=' + zhy_q.id + '"><span class="zhy_icon zhy_icon-comment"></span>' + (zhy_q.answer_count || 0) + ' 条评论</a>' +
-            '<button class="zhy_act-btn zhy_act-ghost zhy_like-btn"><span class="zhy_icon zhy_icon-fire"></span>喜欢</button>' +
-            '<button class="zhy_act-btn zhy_act-ghost zhy_star-btn"><span class="zhy_icon zhy_icon-star"></span>收藏</button>' +
+            '<button class="zhy_act-btn zhy_act-ghost zhy_like-btn"><span class="zhy_icon zhy_icon-star"></span>' + Math.round((zhy_q.votes || 0) * 0.3) + '</button>' +
+            '<button class="zhy_act-btn zhy_act-ghost zhy_star-btn"><span class="zhy_icon zhy_icon-fire"></span>' + Math.round((zhy_q.votes || 0) * 0.12) + '</button>' +
             '<button class="zhy_act-btn zhy_act-ghost zhy_share-btn"><span class="zhy_icon zhy_icon-more"></span>分享</button>' +
-            '<span class="zhy_q-author"><img src="./images/' + (zhy_q.author_avatar || 'avatar_01.jpg') + '" onerror="this.src=\'./images/avatar_01.jpg\'">' + (zhy_q.author_name || '匿名') + ' · ' + zhy_fmt(zhy_q.created_at) + '</span>' +
-            (zhy_q.topic_name ? '<span class="zhy_tag">' + zhy_q.topic_name + '</span>' : '') +
+            '<button class="zhy_act-btn zhy_act-ghost">⋯</button>' +
+            '<span class="zhy_q-meta-right">' + (zhy_q.topic_name ? zhy_q.topic_name + ' · ' : '') + (zhy_q.views || 0) + ' 万浏览 · ' + zhy_fmt(zhy_q.created_at) + '</span>' +
             '</div></div>';
     }
 
@@ -135,7 +137,8 @@
                     return '<a class="zhy_hot-search-item" href="./detail.html?id=' + zhy_q.id + '">' +
                         '<span class="zhy_side-rank' + (zhy_i < 3 ? ' zhy_top' : '') + '">' + (zhy_i + 1) + '</span>' +
                         '<span class="zhy_hot-search-title">' + zhy_q.title + '</span>' +
-                        '<span class="zhy_hot-search-num">' + (zhy_q.views || 0) + ' 万热度</span></a>';
+                        '<span class="zhy_hot-search-num">' + (zhy_q.views || 0) + ' 万</span>' +
+                        '<span class="zhy_hot-badge' + (zhy_i < 2 ? '' : ' zhy_new') + '">' + (zhy_i < 2 ? '热' : '新') + '</span></a>';
                 }).join('');
             }).catch(function () {});
     }
@@ -163,14 +166,15 @@
                     zhy_recAll.push({
                         zhy_nickname: zhy_name,
                         zhy_avatar: zhy_q.author_avatar || ('avatar_0' + ((zhy_i % 5) + 1) + '.jpg'),
-                        zhy_bio: (zhy_q.topic_name ? '擅长 ' + zhy_q.topic_name + ' · ' : '') + '回答被收藏 ' + (zhy_q.votes || 0) + ' 次'
+                        zhy_tag: zhy_q.topic_name || '热门',
+                        zhy_bio: '领域答主 · ' + (zhy_q.answer_count || 0) + ' 个回答被收藏 ' + (zhy_q.votes || 0) + ' 次'
                     });
                 });
                 if (!zhy_recAll.length) {
                     zhy_recAll = [
-                        { zhy_nickname: '馆长说', zhy_avatar: 'avatar_02.jpg', zhy_bio: '校园生活观察员' },
-                        { zhy_nickname: '夜行客', zhy_avatar: 'avatar_03.jpg', zhy_bio: '城市摄影爱好者' },
-                        { zhy_nickname: '东软学子', zhy_avatar: 'avatar_04.jpg', zhy_bio: '大连东软信息学院在读' }
+                        { zhy_nickname: '馆长说', zhy_avatar: 'avatar_02.jpg', zhy_tag: '阅读', zhy_bio: '领域答主 · 校园生活观察员' },
+                        { zhy_nickname: '夜行客', zhy_avatar: 'avatar_03.jpg', zhy_tag: '摄影', zhy_bio: '领域答主 · 城市摄影爱好者' },
+                        { zhy_nickname: '东软学子', zhy_avatar: 'avatar_04.jpg', zhy_tag: '教育', zhy_bio: '领域答主 · 大连东软信息学院在读' }
                     ];
                 }
                 zhy_renderRecUsers();
@@ -182,7 +186,7 @@
         document.getElementById('zhy_recUsers').innerHTML = zhy_pageList.map(function (zhy_u) {
             return '<div class="zhy_rec-user">' +
                 '<img src="./images/' + zhy_u.zhy_avatar + '" onerror="this.src=\'./images/avatar_01.jpg\'">' +
-                '<div class="zhy_rec-info"><div class="zhy_rec-name">' + zhy_u.zhy_nickname + '</div>' +
+                '<div class="zhy_rec-info"><div class="zhy_rec-name"><span class="zhy_rec-tag">' + (zhy_u.zhy_tag || '热门') + '</span>' + zhy_u.zhy_nickname + '</div>' +
                 '<div class="zhy_rec-bio">' + zhy_u.zhy_bio + '</div></div>' +
                 '<button class="zhy_follow-btn">+ 关注</button></div>';
         }).join('') || '<div class="zhy_empty">暂无推荐</div>';

@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>知乎模仿 - 首页</title>
-    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-03 17:57:20  模型：MiMo-V2.6-Pro  功能：首页（一级页面）—— 登录态顶栏 + 轮播图（箭头/渐隐）+ 话题筛选问题流（加载更多）+ 热门话题/热榜侧栏 + 入场动效，数据来自 MySQL 接口 -->
+    <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-03 14:36:21  重做时间：2026-12-10 14:55:00  模型：MiMo-V2.6-Pro  功能：首页（一级页面）—— 1:1 复刻知乎原版：细横幅广告位/发想法框+快捷入口/问答流（赞同分割钮-评论-喜欢-收藏-分享）/图文板块/广告板块（大连东软信息学院）/创作中心/大家都在搜/推荐关注/帮助举报关于，数据来自 MySQL 接口 -->
     <link rel="stylesheet" href="./fonts/iconfont.css">
     <link rel="stylesheet" href="./css/zhy_common.css">
     <link rel="stylesheet" href="./css/zhy_index.css">
 </head>
 <body>
-    <!-- 顶部导航 -->
+    <!-- 顶部导航（1:1 复刻：logo + 标签页带分隔线 + 搜索框 + 直答 + 发布 + 消息 + 私信 + 头像） -->
     <header class="zhy_topbar">
         <div class="zhy_topbar-inner">
             <a class="zhy_logo" href="./index.html">知乎<span>模仿</span></a>
             <nav class="zhy_nav">
-                <a class="zhy_on" href="./index.html">首页</a>
-                <a href="./list.html">发现</a>
-                <a href="./list.html">话题</a>
-                <a href="./search.html">搜索</a>
-                <a href="./ai.html">AI</a>
+                <a href="./list.html">关注</a>
+                <a class="zhy_on" href="./index.html">推荐</a>
+                <a href="./index.html#zhy_hotBoard">热榜</a>
+                <a href="./list.html">专栏</a>
+                <a href="./list.html">圈子</a>
+                <i class="zhy_nav-div"></i>
+                <a href="./ai.html">AI Works<em class="zhy_nav-new">NEW</em></a>
+                <a href="./list.html">故事</a>
             </nav>
             <div class="zhy_search">
-                <input id="zhy_searchInput" type="text" placeholder="搜索你感兴趣的问题">
+                <input id="zhy_searchInput" type="text" placeholder="宁德衡水育才中学">
                 <span class="zhy_icon zhy_icon-search" id="zhy_searchBtn" title="搜索"></span>
             </div>
+            <button class="zhy_btn zhy_btn-answer" onclick="location.href='./ai.html'">
+                <span class="zhy_icon zhy_icon-star"></span>直答
+            </button>
             <div class="zhy_topbar-actions">
-                <button class="zhy_btn" onclick="location.href='./ask.html'">
-                    <span class="zhy_icon zhy_icon-edit"></span>提问
-                </button>
+                <button class="zhy_circle-btn zhy_btn-plus" title="发布" onclick="location.href='./ask.html'">+</button>
+                <a class="zhy_topbar-ico" href="./profile.html"><span class="zhy_icon zhy_icon-comment"></span><i>消息</i></a>
+                <a class="zhy_topbar-ico" href="./profile.html"><span class="zhy_icon zhy_icon-like"></span><i>私信</i></a>
                 <!-- 登录状态区：未登录显示登录/注册，已登录显示头像昵称（zhy_index.js 渲染） -->
                 <div class="zhy_user-area" id="zhy_userArea">
                     <a class="zhy_user-login" href="./login.html">登录</a>
@@ -38,72 +44,199 @@
         </div>
     </header>
 
-    <!-- 轮播图 -->
-    <section class="zhy_banner-wrap">
-        <div class="zhy_banner" id="zhy_banner">
-            <a class="zhy_banner-slide zhy_on" href="./list.html">
-                <img src="./images/banner_tech.jpg" alt="科技">
-                <div class="zhy_banner-cap"><span class="zhy_banner-tag">前沿科技</span>大模型时代，技术如何改变生活</div>
-            </a>
-            <a class="zhy_banner-slide" href="./list.html">
-                <img src="./images/banner_life.jpg" alt="生活">
-                <div class="zhy_banner-cap"><span class="zhy_banner-tag">生活方式</span>发现美好，记录每一个灵感瞬间</div>
-            </a>
-            <a class="zhy_banner-slide" href="./list.html">
-                <img src="./images/banner_work.jpg" alt="职场">
-                <div class="zhy_banner-cap"><span class="zhy_banner-tag">职场成长</span>过来人的经验，让你少走弯路</div>
-            </a>
-            <button class="zhy_banner-arrow zhy_banner-prev" id="zhy_bannerPrev" title="上一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
-            <button class="zhy_banner-arrow zhy_banner-next" id="zhy_bannerNext" title="下一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
-            <div class="zhy_banner-dots" id="zhy_bannerDots"></div>
-        </div>
-    </section>
-
     <!-- 主体 -->
     <main class="zhy_container">
         <div class="zhy_layout">
-            <!-- 左：话题筛选 + 问题流 -->
+            <!-- 左：信息流 -->
             <section>
-                <div class="zhy_card zhy_reveal">
-                    <div class="zhy_card-hd">
-                        <span class="zhy_icon zhy_icon-fire"></span>推荐问题
-                        <div class="zhy_feed-tabs" id="zhy_feedTabs">
-                            <button class="zhy_feed-tab zhy_on" data-topic="">全部</button>
+                <!-- 顶部细横幅广告位（轮播，1:1 复刻原版横幅比例） -->
+                <div class="zhy_banner" id="zhy_banner">
+                    <a class="zhy_banner-slide zhy_on" href="./list.html">
+                        <img src="./images/ad_neusoft.jpg" alt="大连东软信息学院">
+                        <div class="zhy_banner-cap"><span class="zhy_banner-tag">广告</span>大连东软信息学院 2026 招生季 · 产教融合，遇见未来的自己</div>
+                    </a>
+                    <a class="zhy_banner-slide" href="./list.html">
+                        <img src="./images/banner_tech.jpg" alt="科技">
+                        <div class="zhy_banner-cap"><span class="zhy_banner-tag">新知大会</span>智能之上 2026 · 大模型时代，技术如何改变生活</div>
+                    </a>
+                    <a class="zhy_banner-slide" href="./list.html">
+                        <img src="./images/banner_life.jpg" alt="生活">
+                        <div class="zhy_banner-cap"><span class="zhy_banner-tag">生活方式</span>发现美好，记录每一个灵感瞬间</div>
+                    </a>
+                    <button class="zhy_banner-arrow zhy_banner-prev" id="zhy_bannerPrev" title="上一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
+                    <button class="zhy_banner-arrow zhy_banner-next" id="zhy_bannerNext" title="下一张"><span class="zhy_icon zhy_icon-arrow-up"></span></button>
+                    <div class="zhy_banner-dots" id="zhy_bannerDots"></div>
+                </div>
+
+                <!-- 发想法框 + 快捷入口（1:1 复刻：同一张卡片内） -->
+                <div class="zhy_card zhy_reveal zhy_composer">
+                    <div class="zhy_composer-top">
+                        <img class="zhy_composer-avatar" id="zhy_composerAvatar" src="./images/avatar_01.jpg" alt="头像">
+                        <input class="zhy_composer-input" id="zhy_composerInput" type="text" placeholder="分享此刻的想法...">
+                    </div>
+                    <div class="zhy_composer-bar">
+                        <div class="zhy_composer-icons">
+                            <span class="zhy_composer-ico">#</span>
+                            <span class="zhy_composer-ico"><span class="zhy_icon zhy_icon-edit"></span></span>
+                            <span class="zhy_composer-ico"><span class="zhy_icon zhy_icon-image"></span></span>
+                            <span class="zhy_composer-ico"><span class="zhy_icon zhy_icon-book"></span></span>
+                            <span class="zhy_composer-ico"><span class="zhy_icon zhy_icon-star"></span></span>
+                            <span class="zhy_composer-ico"><span class="zhy_icon zhy_icon-more"></span></span>
+                        </div>
+                        <div class="zhy_composer-right">
+                            <span class="zhy_composer-sync">同步到圈子 ∞</span>
+                            <button class="zhy_btn zhy_btn-light zhy_composer-send" id="zhy_composerSend">发想法</button>
                         </div>
                     </div>
-                    <div id="zhy_qList"><div class="zhy_loading">加载中……</div></div>
-                    <div class="zhy_feed-foot">
-                        <button class="zhy_btn zhy_btn-ghost zhy_loadmore" id="zhy_loadMore" style="display:none">加载更多</button>
-                        <div class="zhy_feed-end" id="zhy_feedEnd" style="display:none">— 已经到底啦 —</div>
+                    <div class="zhy_quick-row">
+                        <a class="zhy_quick-item" href="./ask.html"><span class="zhy_quick-ico zhy_qi-1"><span class="zhy_icon zhy_icon-edit"></span></span>提问题</a>
+                        <a class="zhy_quick-item" href="./list.html"><span class="zhy_quick-ico zhy_qi-2"><span class="zhy_icon zhy_icon-comment"></span></span>写回答</a>
+                        <a class="zhy_quick-item" href="./list.html"><span class="zhy_quick-ico zhy_qi-3"><span class="zhy_icon zhy_icon-book"></span></span>写文章</a>
+                        <a class="zhy_quick-item" href="./list.html"><span class="zhy_quick-ico zhy_qi-4"><span class="zhy_icon zhy_icon-image"></span></span>发视频</a>
+                    </div>
+                </div>
+
+                <!-- 话题筛选（功能保留，样式克制） -->
+                <div class="zhy_card zhy_reveal zhy_filter-card">
+                    <div class="zhy_feed-tabs" id="zhy_feedTabs">
+                        <button class="zhy_feed-tab zhy_on" data-topic="">全部</button>
+                    </div>
+                </div>
+
+                <!-- 问答流（每条独立白卡，1:1 复刻） -->
+                <div id="zhy_qList"><div class="zhy_loading">加载中……</div></div>
+                <div class="zhy_feed-foot">
+                    <button class="zhy_btn zhy_btn-ghost zhy_loadmore" id="zhy_loadMore" style="display:none">加载更多</button>
+                    <div class="zhy_feed-end" id="zhy_feedEnd" style="display:none">— 已经到底啦 —</div>
+                </div>
+
+                <!-- 图文板块（1:1 复刻：标题在上，图左文右） -->
+                <div class="zhy_card zhy_reveal zhy_photo-card">
+                    <div class="zhy_photo-title">在图书馆待到闭馆铃响，是一种什么样的体验？</div>
+                    <div class="zhy_photo-row">
+                        <img class="zhy_photo-img" src="./images/post_study.jpg" alt="图书馆">
+                        <div class="zhy_photo-body">
+                            <div class="zhy_photo-excerpt"><b>馆长说：</b>晚上九点的图书馆，台灯一盏一盏亮着。有人在刷题，有人在改论文。闭馆音乐响起的那一刻，一整天的疲惫突然就有了意义……<span class="zhy_q-more">阅读全文 ▾</span></div>
+                        </div>
+                    </div>
+                    <div class="zhy_q-actions">
+                        <button class="zhy_act-btn zhy_act-agree zhy_vote-btn"><span class="zhy_icon zhy_icon-like"></span>赞同 3200</button>
+                        <button class="zhy_act-btn zhy_act-more">▾</button>
+                        <button class="zhy_act-btn zhy_act-ghost"><span class="zhy_icon zhy_icon-comment"></span>128 条评论</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_like-btn"><span class="zhy_icon zhy_icon-star"></span>231</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_star-btn"><span class="zhy_icon zhy_icon-fire"></span>64</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_share-btn"><span class="zhy_icon zhy_icon-more"></span>分享</button>
+                        <span class="zhy_q-meta-right">校园生活 · 3.2 万浏览</span>
+                    </div>
+                </div>
+                <div class="zhy_card zhy_reveal zhy_photo-card">
+                    <div class="zhy_photo-title">城市夜景最美的时刻，是和朋友压完马路的那条街</div>
+                    <div class="zhy_photo-row">
+                        <img class="zhy_photo-img" src="./images/post_city.jpg" alt="城市夜景">
+                        <div class="zhy_photo-body">
+                            <div class="zhy_photo-excerpt"><b>夜行客：</b>霓虹灯亮起来，街边小摊冒着热气，快门一按就是一张壁纸。分享 6 个适合夜拍的机位和手机调色参数……<span class="zhy_q-more">阅读全文 ▾</span></div>
+                        </div>
+                    </div>
+                    <div class="zhy_q-actions">
+                        <button class="zhy_act-btn zhy_act-agree zhy_vote-btn"><span class="zhy_icon zhy_icon-like"></span>赞同 891</button>
+                        <button class="zhy_act-btn zhy_act-more">▾</button>
+                        <button class="zhy_act-btn zhy_act-ghost"><span class="zhy_icon zhy_icon-comment"></span>45 条评论</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_like-btn"><span class="zhy_icon zhy_icon-star"></span>92</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_star-btn"><span class="zhy_icon zhy_icon-fire"></span>18</button>
+                        <button class="zhy_act-btn zhy_act-ghost zhy_share-btn"><span class="zhy_icon zhy_icon-more"></span>分享</button>
+                        <span class="zhy_q-meta-right">摄影 · 1.8 万浏览</span>
+                    </div>
+                </div>
+
+                <!-- 广告板块（信息流内推广卡，1:1 复刻） -->
+                <div class="zhy_card zhy_reveal zhy_feed-ad">
+                    <div class="zhy_feed-ad-label">广告</div>
+                    <div class="zhy_photo-title">大连东软信息学院 · 2026 招生季</div>
+                    <div class="zhy_photo-row">
+                        <img class="zhy_photo-img" src="./images/ad_neusoft.jpg" alt="大连东软信息学院">
+                        <div class="zhy_photo-body">
+                            <div class="zhy_photo-excerpt">IT+ 数字艺术双赛道培养，校企共建产业学院，让所学即所用。校园开放日预约中，欢迎走进东软，遇见未来的自己……<span class="zhy_q-more">查看详情 ▾</span></div>
+                        </div>
+                    </div>
+                    <div class="zhy_q-actions">
+                        <a class="zhy_act-btn zhy_act-agree" href="./list.html">了解详情</a>
+                        <span class="zhy_q-meta-right">大连东软信息学院 · 厚德博学 乐群致知</span>
                     </div>
                 </div>
             </section>
 
-            <!-- 右：侧栏 -->
+            <!-- 右：侧栏（1:1 复刻原版顺序） -->
             <aside>
+                <!-- 创作中心 -->
                 <div class="zhy_card zhy_reveal">
-                    <div class="zhy_card-bd zhy_ask-cta">
-                        <div class="zhy_ask-cta-title"><span class="zhy_icon zhy_icon-edit"></span>有新的问题？</div>
-                        <p class="zhy_ask-cta-sub">提出问题，邀请知友一起讨论</p>
-                        <a class="zhy_btn" href="./ask.html">去提问</a>
+                    <div class="zhy_card-hd zhy_create-hd">
+                        <span class="zhy_icon zhy_icon-edit"></span>创作中心
+                        <span class="zhy_create-draft">草稿箱(0)</span>
+                    </div>
+                    <div class="zhy_card-bd zhy_create-box">
+                        <div class="zhy_create-row">
+                            <div class="zhy_create-text">
+                                <div class="zhy_create-title">开启你的知乎创作之旅</div>
+                                <div class="zhy_create-sub">快来成为知乎创作者吧～</div>
+                            </div>
+                            <div class="zhy_create-illu">
+                                <div class="zhy_create-planet"></div>
+                                <div class="zhy_create-line"></div>
+                            </div>
+                        </div>
+                        <a class="zhy_btn zhy_btn-ghost zhy_create-btn" href="./ask.html"><span class="zhy_icon zhy_icon-edit"></span>开始创作</a>
                     </div>
                 </div>
-                <div class="zhy_card zhy_reveal">
-                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-book"></span>热门话题</div>
-                    <div class="zhy_card-bd">
-                        <div class="zhy_topic-grid" id="zhy_topicGrid"></div>
+
+                <!-- 大家都在搜 -->
+                <div class="zhy_card zhy_reveal" id="zhy_hotBoard">
+                    <div class="zhy_card-hd zhy_hotsearch-hd">
+                        <span class="zhy_icon zhy_icon-fire zhy_red"></span>大家都在搜
+                        <button class="zhy_refresh" id="zhy_hotRefresh"><span class="zhy_icon zhy_icon-time"></span>换一换</button>
+                    </div>
+                    <div class="zhy_card-bd zhy_hotsearch-list" id="zhy_hotSearchList"></div>
+                </div>
+
+                <!-- 广告板块（侧栏广告：大连东软信息学院，1:1 复刻原版白皮书广告位） -->
+                <div class="zhy_card zhy_reveal zhy_side-ad">
+                    <div class="zhy_side-ad-hd">白皮书<span class="zhy_feed-ad-label">广告</span></div>
+                    <img class="zhy_side-ad-img" src="./images/ad_neusoft.jpg" alt="大连东软信息学院">
+                    <div class="zhy_side-ad-bd">
+                        <div class="zhy_side-ad-title">使用 AI 与数字艺术<br>开启大学新赛道</div>
+                        <p class="zhy_side-ad-sub">大连东软信息学院 · 2026 招生季</p>
+                        <a class="zhy_btn zhy_btn-light zhy_side-ad-btn" href="./list.html">阅读白皮书</a>
                     </div>
                 </div>
+
+                <!-- 推荐关注 -->
                 <div class="zhy_card zhy_reveal">
-                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-fire"></span>热榜</div>
-                    <div class="zhy_card-bd" id="zhy_hotList"></div>
+                    <div class="zhy_card-hd"><span class="zhy_icon zhy_icon-user"></span>知乎推荐</div>
+                    <div class="zhy_card-bd zhy_rec-list" id="zhy_recUsers"></div>
+                    <div class="zhy_rec-pager" id="zhy_recPager"></div>
                 </div>
+
+                <!-- 帮助 / 举报 / 关于（1:1 复刻原版页脚信息） -->
                 <div class="zhy_card zhy_reveal">
-                    <div class="zhy_card-bd zhy_about-box">
-                        <p class="zhy_about-title">知乎网站模仿</p>
-                        <p>张浩扬 · 24001010302</p>
-                        <p>高级网页设计I · 期末大作业</p>
-                        <p class="zhy_about-stack">原生 HTML/CSS/JS + Node/Express + MySQL</p>
+                    <div class="zhy_side-block">
+                        <div class="zhy_side-block-hd"><span class="zhy_icon zhy_icon-settings"></span>帮助中心</div>
+                        <p class="zhy_side-block-line">服务热线: 400-919-0001 | 帮助与反馈</p>
+                        <p class="zhy_side-block-line">联系我们 <a href="./ai.html">更多</a></p>
+                    </div>
+                    <div class="zhy_side-block">
+                        <div class="zhy_side-block-hd"><span class="zhy_icon zhy_icon-eye"></span>举报中心</div>
+                        <p class="zhy_side-block-line">违法和不良信息举报: 010-827716601 <a href="./ai.html">我的举报</a></p>
+                        <p class="zhy_side-block-line"><a href="./ai.html">更多</a></p>
+                    </div>
+                    <div class="zhy_side-block">
+                        <div class="zhy_side-block-hd"><span class="zhy_icon zhy_icon-book"></span>关于知乎</div>
+                        <p class="zhy_side-block-line"><a href="./index.html">知乎个人信息保护指引</a> <a href="./index.html">知乎协议</a> <a href="./index.html">下载知乎</a></p>
+                        <p class="zhy_side-block-line"><a href="./index.html">Investor Relations</a> <a href="./index.html">网站全信息</a> <a href="./index.html">更多</a></p>
+                    </div>
+                    <div class="zhy_side-icp">
+                        <p>京ICP证110745号 · 京ICP备13052560号-1</p>
+                        <p>辽公网安备 21020002000288 号 · 辽网文〔2026〕0422-132 号</p>
+                        <p>药品医疗器械网络信息服务备案 案(辽)-经营性-202600334 号</p>
+                        <p>违法和不良信息举报 010-827716601 · 诚信经营示范企业</p>
                     </div>
                 </div>
             </aside>

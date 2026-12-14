@@ -67,7 +67,7 @@
                 localStorage.setItem('zhy_nickname', j.data.zhy_nickname);
                 localStorage.setItem('zhy_role', j.data.zhy_role);
                 zhy_showMsg('登录成功，正在进入后台……', 'ok');
-                location.href = './index.html';
+                location.href = './home.html';
             })
             .catch(function () {
                 zhy_showMsg('登录失败：请先启动后端', 'err');

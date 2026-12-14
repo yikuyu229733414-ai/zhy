@@ -141,10 +141,10 @@
             localStorage.removeItem('zhy_token');
             localStorage.removeItem('zhy_nickname');
             localStorage.removeItem('zhy_role');
-            location.href = '../index.html';
+            location.href = '../home.html';
         }).catch(function () {
             localStorage.removeItem('zhy_token');
-            location.href = '../index.html';
+            location.href = '../home.html';
         });
     }
 

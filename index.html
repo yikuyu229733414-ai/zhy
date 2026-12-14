@@ -337,6 +337,44 @@
 </head>
 <body>
     <div class="page">
+        <!-- 姓名：张浩扬  学号：24001010302  建立时间：2026-12-14 18:05:00  重做时间：2026-12-14 18:05:00  模型：MiMo-V2.6-Pro  功能：顶部期末大项目入口横幅（知乎网站模仿） -->
+        <style>
+            .yl_project-banner {
+                position: relative; overflow: hidden; margin-bottom: 22px; padding: 26px 32px;
+                border-radius: 24px; color: #fff;
+                background: linear-gradient(120deg, #0084ff 0%, #3d5afe 55%, #6f6af8 100%);
+                box-shadow: 0 18px 40px rgba(0, 132, 255, 0.35);
+            }
+            .yl_project-banner::after {
+                content: "知乎"; position: absolute; right: 24px; top: -18px;
+                font-size: 110px; font-weight: 800; opacity: 0.12;
+            }
+            .yl_project-tag {
+                display: inline-block; padding: 5px 14px; border-radius: 999px;
+                background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4);
+                font-size: 13px; letter-spacing: 2px;
+            }
+            .yl_project-title { margin: 12px 0 6px; font-size: 30px; font-weight: 800; letter-spacing: 1px; }
+            .yl_project-sub { margin: 0 0 16px; font-size: 15px; opacity: 0.92; }
+            .yl_project-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+            .yl_project-btn {
+                display: inline-block; padding: 11px 26px; border-radius: 12px;
+                font-size: 15px; font-weight: 600; text-decoration: none;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .yl_project-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22); }
+            .yl_project-btn-main { background: #fff; color: #0084ff; }
+            .yl_project-btn-ghost { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); }
+        </style>
+        <div class="yl_project-banner">
+            <span class="yl_project-tag">高级网页设计I · 期末大项目</span>
+            <h1 class="yl_project-title">知乎网站模仿（PC 端问答社区）</h1>
+            <p class="yl_project-sub">原生 HTML/CSS/JS + Node/Express + MySQL · 14 个页面 · 30+ 接口 · AI 智能摘要 · 鸿蒙移动端 —— 本页为课程练习导航，大项目入口置顶</p>
+            <div class="yl_project-btns">
+                <a class="yl_project-btn yl_project-btn-main" href="./docs/index.html">进入项目首页（本地）</a>
+                <a class="yl_project-btn yl_project-btn-ghost" href="https://yikuyu229733414-ai.github.io/zhy/" target="_blank">在线预览（GitHub Pages）</a>
+            </div>
+        </div>
         <header class="hero">
             <div class="badge">zhy 的《高级网页设计》课堂实践</div>
             <h1>高级网页设计课程作业导航页</h1>
